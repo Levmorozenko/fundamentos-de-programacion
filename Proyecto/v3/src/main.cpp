@@ -67,11 +67,18 @@ int main() {
 
     case 2: // registrar alumno
       if (!grupos.empty()) {
-        if (modo_aleatorio) {
-          alumnos.push_back(alumno::crear_random(grupos));
-        } else {
-          alumnos.push_back(alumno::capturar(grupos));
+
+        int input =
+            stoi(get_regexed_input("Cuantos alumnos desea agregar?",
+                                   digit_regex, "Entra un numero por favor."));
+        for (int i = 0; i < input; i++) {
+          if (modo_aleatorio) {
+            alumnos.push_back(alumno::crear_random(grupos));
+          } else {
+            alumnos.push_back(alumno::capturar(grupos));
+          }
         }
+
       } else {
         cout << "Primero registra un grupo para el alumno." << endl;
         await_enter();
