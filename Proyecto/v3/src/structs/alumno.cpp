@@ -48,7 +48,7 @@ void imprimir_alumno_con_mayor_promedio_del_grupo(
     input -= 1;
     valid = input >= 0 && input < grupos.size();
     if (!valid)
-      cout << "Por favor selecciona el grupo de la lista.";
+      cout << "Por favor selecciona el grupo de la lista.\n";
   } while (!valid);
 
   vector<Alumno> alumnos_del_grupo;
@@ -98,7 +98,14 @@ void imprimir_cantidad_de_alumnos_por_carrera(const vector<Grupo> &grupos,
   vector<string> carreras_keys;
   for (auto [claves, indices] : carreras) {
     cout << counter << ") " << claves << " - ";
-    fro(n, indices) cout << grupos[n].nombre << endl;
+    bool first = true;
+    for (auto n : indices) {
+      if (!first)
+        cout << ", ";
+      cout << grupos[n].nombre;
+      first = false;
+    }
+    cout << endl;
     carreras_keys.push_back(claves);
     counter += 1;
   }
